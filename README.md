@@ -8,7 +8,7 @@ await prisma.post.deleteMany({ where: { NOT: { id: { in: idsToKeep } } } })
 
 It happens when `idsToKeep` is too long for one SQL statement. Prisma splits the list and runs one `DELETE` per part. The second one deletes the rows the first one kept. There is no error, and `count` is the size of the table.
 
-[ondraulehla](https://github.com/ondraulehla) found and reported it: [prisma/orm#31407](https://github.com/prisma/orm/issues/31407) and [#31414](https://github.com/prisma/orm/issues/31414). Both were open on 29 December 2026, when 7.10.1 was the latest release. Prisma 7.3.0 threw P2029 instead.
+[ondraulehla](https://github.com/ondraulehla) found and reported it: [prisma/orm#31407](https://github.com/prisma/orm/issues/31407) and [#31414](https://github.com/prisma/orm/issues/31414). Both were open on 29 December 2026, when 7.10.1 was the newest 7.x release. Prisma 8 is a different client and wasn't tested here. Prisma 7.3.0 threw P2029 instead.
 
 ## When does it matter?
 
