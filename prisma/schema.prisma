@@ -1,0 +1,18 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated"
+}
+datasource db {
+  provider = "sqlite"
+}
+model User {
+  id    Int    @id
+  posts Post[]
+}
+model Post {
+  id     Int  @id
+  hits   Int  @default(0)
+  vip    Boolean @default(false)
+  userId Int
+  user   User @relation(fields: [userId], references: [id])
+}
